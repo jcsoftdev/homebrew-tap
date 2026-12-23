@@ -2,25 +2,25 @@
 class ProjectBrain < Formula
   desc "Local-first MCP server for codebase knowledge: semantic search plus a call graph"
   homepage "https://github.com/jcsoftdev/project-brain"
-  version "0.56.0"
+  version "0.56.1"
   license "MIT"
 
   on_macos do
     on_arm do
-      url "https://github.com/jcsoftdev/project-brain/releases/download/v0.56.0/project-brain-darwin-arm64"
-      sha256 "883c40720d5ae93c5b034651196977c3710d9057b910c14e11297704f3e978b4"
+      url "https://github.com/jcsoftdev/project-brain/releases/download/v0.56.1/project-brain-darwin-arm64"
+      sha256 "3648618c520c9dc4b0d19be5d2c116fef508204aabe16602e0684540bf9ce1a0"
     end
     # Intel macOS has no published binary — see the build matrix in release.yml.
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/jcsoftdev/project-brain/releases/download/v0.56.0/project-brain-linux-x64"
-      sha256 "0a5d81859849c1e64e29df8e14f7aa76ea3437fdfceabe6dc64b0901239804e6"
+      url "https://github.com/jcsoftdev/project-brain/releases/download/v0.56.1/project-brain-linux-x64"
+      sha256 "582e36b0e7d75e0435df4080abc533522a94e95d8f0c987aeac0a1abad63a79e"
     end
     on_arm do
-      url "https://github.com/jcsoftdev/project-brain/releases/download/v0.56.0/project-brain-linux-arm64"
-      sha256 "04a364bdcee7f7c2b9a4e185e97655b3db5ab5033717c1d84b1c92b4a715dded"
+      url "https://github.com/jcsoftdev/project-brain/releases/download/v0.56.1/project-brain-linux-arm64"
+      sha256 "940b86a9daf22946e942b7ee5a576947236a740646cfacb787a2256f2a7d0c95"
     end
   end
 
