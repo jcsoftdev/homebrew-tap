@@ -7,19 +7,15 @@ cask "jtile" do
   desc "Tiling window manager with areas and workspaces"
   homepage "https://github.com/jcsoftdev/homebrew-tap"
 
-  depends_on macos: ">= :sonoma"
   depends_on arch: :arm64
+  depends_on macos: :sonoma
 
   app "jtile-v#{version}/jtile.app"
   binary "jtile-v#{version}/bin/jtilectl"
 
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args:         ["-dr", "com.apple.quarantine", "#{appdir}/jtile.app"],
-                   must_succeed: false
-    system_command "/usr/bin/xattr",
-                   args:         ["-d", "com.apple.quarantine", "#{staged_path}/jtile-v#{version}/bin/jtilectl"],
-                   must_succeed: false
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/jtile.app"], must_succeed: false
+    run "/usr/bin/xattr", args: ["-d", "com.apple.quarantine", "{{staged_path}}/jtile-v#{version}/bin/jtilectl"], must_succeed: false
   end
 
   uninstall quit: "dev.jcsoftdev.jtile"
